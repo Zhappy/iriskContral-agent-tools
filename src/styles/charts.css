@@ -1,0 +1,43 @@
+/* ============ 纯 CSS/SVG 图表（演示用） ============ */
+
+/* 折线图容器 */
+.chart-box { position: relative; }
+.line-chart { width: 100%; height: 260px; }
+.line-chart svg { width: 100%; height: 100%; overflow: visible; }
+.line-chart .grid-line { stroke: var(--color-border-light); stroke-width: 1; }
+.line-chart .axis-label { fill: var(--color-text-tertiary); font-size: 11px; }
+.line-chart .series-total { fill: none; stroke: var(--color-primary); stroke-width: 2; }
+.line-chart .series-fail { fill: none; stroke: var(--color-error); stroke-width: 2; stroke-dasharray: 4 3; }
+.line-chart .area-total { fill: url(#gradTotal); opacity: .5; }
+.line-chart .dot { fill: #fff; stroke-width: 2; }
+.line-chart .dot.total { stroke: var(--color-primary); }
+.line-chart .dot.fail { stroke: var(--color-error); }
+
+/* 饼图 */
+.pie-wrap { display: flex; align-items: center; gap: 24px; }
+.pie { width: 160px; height: 160px; border-radius: 50%; flex-shrink: 0; }
+.pie-legend { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.pie-legend .pl { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.pie-legend .pl .sw { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.pie-legend .pl .pl-name { color: var(--color-text-secondary); flex: 1; }
+.pie-legend .pl .pl-val { color: var(--color-text); font-weight: 600; }
+.pie-legend .pl .pl-pct { color: var(--color-text-tertiary); width: 48px; text-align: right; }
+
+/* 直方图 */
+.bar-chart { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.bar-row { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.bar-row .b-name { width: 150px; color: var(--color-text-secondary); text-align: right; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-row .b-track { flex: 1; height: 18px; background: var(--color-fill); border-radius: 4px; overflow: hidden; }
+.bar-row .b-fill { height: 100%; background: linear-gradient(90deg, #3c89e8, #1668dc); border-radius: 4px; transition: width .4s ease; }
+.bar-row .b-val { width: 52px; text-align: right; color: var(--color-text); font-weight: 600; flex-shrink: 0; }
+
+/* 小型迷你趋势（详情页） */
+.mini-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.mini-metric { background: var(--color-fill); border-radius: var(--radius); padding: 12px 14px; }
+.mini-metric .mm-label { font-size: 12px; color: var(--color-text-tertiary); }
+.mini-metric .mm-value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+.mini-metric .mm-value.ok { color: var(--color-success); }
+.mini-metric .mm-value.err { color: var(--color-error); }
+
+.chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.chart-grid-2-3 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }

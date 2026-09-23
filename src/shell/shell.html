@@ -1,0 +1,36 @@
+<!-- Shell：全局工作台顶栏 + 左侧导航 + 内容容器；一次实现，全局复用 -->
+<div class="app">
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">RC</div>
+      <div>智能风控 AI-Agent<span class="sub"> · 工具与管理平台</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="env-switch"><span class="dot"></span>生产环境</div>
+    <div class="spacer"></div>
+    <div class="actions">
+      <span class="ico" title="帮助">?</span>
+      <div class="user">
+        <div class="avatar">明</div>
+        <span>小明</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <!-- 侧栏 -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav" id="navMenu"><!-- 由 scripts 注入 --></nav>
+      <div class="collapse-btn" id="collapseBtn" title="收起/展开">«</div>
+    </aside>
+
+    <!-- 内容 -->
+    <main class="content">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <div class="page-scroll" id="pageRoot"><!-- 路由渲染 --></div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-host" id="toastHost"></div>
