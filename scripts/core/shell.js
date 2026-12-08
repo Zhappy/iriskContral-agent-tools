@@ -40,7 +40,7 @@
         <button class="mod-btn" data-mod-toggle>${icon('panel', 15)} 模块切换 ${icon('chevron', 13)}</button>
         <div class="top-pop mod-pop"><div class="mod-grid">${modHtml}</div></div>
       </div>
-      <div class="top-search">${icon('search', 15)}<input placeholder="搜索 CLI、版本、调用 ID" data-global-search><span class="kbd">⌘K</span></div>
+      <div class="top-search">${icon('search', 15)}<input placeholder="搜索 CLI、版本、call_id" data-global-search><span class="kbd">⌘K</span></div>
       <div class="top-right">
         <button class="icon-btn" data-help title="帮助中心">${icon('help', 17)}</button>
         <div class="pop-wrap" data-pop>

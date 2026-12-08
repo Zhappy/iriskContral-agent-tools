@@ -120,7 +120,7 @@
           <div class="card-head"><div><div class="card-title">最近调用</div><div class="card-sub">最近 8 次 CLI 调用，点击查看详情</div></div>
             <div class="card-tools"><button class="link" data-goto-logs>全部调用 ${icon('chevron-right', 13)}</button></div></div>
           <div class="card-body flush">${table([
-            { text: '调用 ID' }, { text: '时间', w: '150px' }, { text: 'CLI', w: '110px' }, { text: '版本', w: '80px' },
+            { text: 'call_id' }, { text: '时间', w: '150px' }, { text: 'CLI', w: '110px' }, { text: '版本', w: '80px' },
             { text: '命令' }, { text: '来源平台', w: '110px' }, { text: '结果', w: '110px' }, { text: '耗时', w: '80px' }
           ], recent, { foot: foot(M().logs.length) })}</div>
         </div>
@@ -298,7 +298,6 @@
             </div>
           </div>
           <div class="banner-a">
-            <span class="chip">${icon('server', 13)} 版本发布已收敛至技术后台</span>
             <button class="btn" data-detail="${latest.ver}">查看最新版本</button>
           </div>
         </div>
@@ -316,7 +315,7 @@
       </div>
 
       <div class="card" data-span="12">
-        <div class="card-head"><div><div class="card-title">版本记录</div><div class="card-sub">版本由技术同学在后台上传发布，平台不提供新建 / 上传 / 发布 / 下架操作</div></div>
+        <div class="card-head"><div><div class="card-title">版本记录</div></div>
           <div class="card-tools"><span class="muted">在线 ${v.items.length} 个版本</span></div></div>
         <div class="card-body flush">${table([
           { text: '版本', w: '110px' }, { text: '状态', w: '80px' }, { text: '包含 SKILL' },
@@ -395,7 +394,6 @@
             <div><span>校验和</span><b class="mono">${esc(item.pkg.sha)}</b></div>
             <div><span>构建时间</span><b>${item.pkg.built}</b></div>
           </div>
-          <p class="dw-note">${icon('server', 13)} 版本由技术同学在后台上传发布，平台仅展示版本信息与调用情况，不支持在此新建、发布或下架版本。</p>
         </div>
         <div class="dw-sec"><div class="dw-h">变更说明</div><p class="dw-p">${esc(item.note)}</p></div>
         <div class="dw-sec"><div class="dw-h">CLI 命令（${item.commands.length}）<span class="dw-sub">由包体解析</span></div>
@@ -428,7 +426,7 @@
      调用日志
      ========================================================= */
   function logs() {
-    return `${head('调用日志', '服务端统一采集 CLI 调用明细；结果、耗时与失败原因由服务端判定', `
+    return `${head('调用日志', '', `
       <button class="btn" data-act="export">${icon('download', 15)} 导出 CSV</button>
       <button class="btn" data-act="replay">${icon('refresh', 15)} 刷新</button>`)}
       <div class="content">
@@ -455,13 +453,11 @@
               <option value="">全部结果</option><option value="ok">成功</option><option value="fail">失败</option>
             </select>
             <select id="f-reason"><option value="">全部失败原因</option></select>
-            <label class="field inline">${icon('search', 15)}<input id="f-q" placeholder="调用 ID / 会话 ID / 调用方"></label>
+            <label class="field inline">${icon('search', 15)}<input id="f-q" placeholder="call_id / session_id / 调用方"></label>
             <button class="btn primary" id="f-go" data-loading-text="查询中…">${icon('filter', 15)} 查询</button>
             <button class="btn" id="f-reset">重置</button>
             <div class="filter-spacer"></div><span class="muted" id="f-count"></span>
           </div>
-          <div class="filter-note">${icon('info', 13)} 明细保留 90 天，单次最多查询 30 天；导出单次上限 1000 条。来源平台 / 会话 / 轮次由 CLI 读取宿主环境变量后随请求头上报，会话 ID 为空属常态，显示「未识别」。</div>
-          <div class="stat-grid" id="log-stats"></div>
           <div class="card-body flush" id="log-table"></div>
         </div>
       </div>`;
@@ -514,16 +510,7 @@
   }
 
   function renderLogs(root, list) {
-    const stats = root.querySelector('#log-stats');
     const total = list.length;
-    const fail = list.filter(l => l.fail).length;
-    const ok = total - fail;
-    const avg = total ? Math.round(list.reduce((a, b) => a + b.cost, 0) / total) : 0;
-    stats.innerHTML = `
-      <div class="card mini"><div class="mini-k"><span>总调用</span><b>${fmtNum(total)}</b><small>次</small></div></div>
-      <div class="card mini"><div class="mini-k"><span>成功调用</span><b>${fmtNum(ok)}</b><em class="good">${total ? (ok / total * 100).toFixed(1) : 0}%</em></div></div>
-      <div class="card mini"><div class="mini-k"><span>失败调用</span><b class="danger">${fmtNum(fail)}</b><em class="bad">${total ? (fail / total * 100).toFixed(1) : 0}%</em></div></div>
-      <div class="card mini"><div class="mini-k"><span>平均耗时</span><b>${avg}</b><small>ms</small></div></div>`;
     root.querySelector('#f-count').textContent = `共 ${total} 条`;
 
     const host = root.querySelector('#log-table');
@@ -545,8 +532,8 @@
       <td class="num"><button class="btn small" data-open="${l.id}">详情</button></td>
     </tr>`).join('');
     host.innerHTML = table([
-      { text: '调用 ID' }, { text: '时间', w: '150px' }, { text: 'CLI', w: '110px' }, { text: '版本', w: '76px' },
-      { text: '命令', w: '130px' }, { text: '来源平台', w: '100px' }, { text: '会话 ID', w: '130px' },
+      { text: 'call_id' }, { text: '时间', w: '150px' }, { text: 'CLI', w: '110px' }, { text: '版本', w: '76px' },
+      { text: '命令', w: '130px' }, { text: '来源平台', w: '100px' }, { text: 'session_id', w: '130px' },
       { text: '结果', w: '100px' }, { text: '耗时', w: '80px' }, { text: '操作', w: '70px' }
     ], rows, { foot: foot(total) });
     host.querySelectorAll('tr[data-call]').forEach(tr => tr.addEventListener('click', () => openLogDrawer(tr.dataset.call)));
@@ -584,7 +571,7 @@
     root.querySelectorAll('[data-act="export"]').forEach(b => b.addEventListener('click', () => {
       const list = filteredLogs(root);
       loading(b, () => UI.csv([
-        ['调用ID', '调用时间', 'CLI', '版本', '命令', '来源平台', '来源平台原始标识', '会话ID', '轮次ID', '调用方',
+        ['call_id', '调用时间', 'CLI', '版本', '命令', '来源平台', '来源平台原始标识', 'session_id', 'turn_id', '调用方',
          'HTTP状态', '错误码', '结果', '失败原因', '耗时(ms)', '操作ID', '客户ID', '输入', '输出'],
         ...list.map(l => [l.id, l.time, l.cli, l.ver, l.cmd, l.plat, l.raw, l.session || '未识别', l.turn || '未识别', l.caller,
           l.http, l.code || '', l.fail ? '失败' : '成功', l.fail ? l.reasonText + '(' + l.reason + ')' : '', l.cost, l.op, l.customer, l.input, l.output])
@@ -628,8 +615,8 @@
             <div><span>CLI / 版本</span><b>${l.cli} ${l.ver}</b></div>
             <div><span>命令</span><b class="mono">${l.cmd || '—'}</b></div>
             <div><span>来源平台</span><b>${esc(l.plat)}${l.raw ? `<i class="row-sub mono">raw: ${esc(l.raw)}</i>` : '<i class="row-sub">服务端从请求上下文判定</i>'}</b></div>
-            <div><span>会话 ID</span><b class="mono ${sess === '未识别' ? 'muted' : ''}">${esc(sess)}</b></div>
-            <div><span>轮次 ID</span><b class="mono ${turn === '未识别' ? 'muted' : ''}">${esc(turn)}</b></div>
+            <div><span>session_id</span><b class="mono ${sess === '未识别' ? 'muted' : ''}">${esc(sess)}</b></div>
+            <div><span>turn_id</span><b class="mono ${turn === '未识别' ? 'muted' : ''}">${esc(turn)}</b></div>
             <div><span>调用方</span><b>${esc(l.caller)}</b></div>
           </div>
           <p class="dw-note">${icon('info', 13)} 平台 / 会话 / 轮次由 CLI 从宿主环境变量读取（如 CODEX_THREAD_ID、CLAUDE_CODE_SESSION_ID、OPENCLAW_*），通过 X-Yd-* 请求头上报；平台识别规则内置配置，不联网拉取。会话 ID 为空属正常情况，不作异常处理。</p>
@@ -643,7 +630,7 @@
           <div class="alert">${icon('info', 16)}<div><b>暂无平台事件</b><p>本期未接入平台事件上报（OTLP）；Agent 推理过程、工具调用事件与 CLI 进程信息（argv / PID / 退出码）均不在本期采集范围。</p></div></div>
         </div>`,
       footer: `<button class="btn" data-close>关闭</button>
-        <button class="btn" data-copy-log>${icon('copy', 14)} 复制调用 ID</button>`,
+        <button class="btn" data-copy-log>${icon('copy', 14)} 复制 call_id</button>`,
       onMount: el => {
         el.querySelectorAll('[data-copy-log]').forEach(b => b.addEventListener('click', () => UI.copy(l.id)));
       }
