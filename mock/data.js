@@ -92,7 +92,7 @@
       file: `${PKG_PREFIX[v.key]}-${i.ver}.tgz`,
       size: (3.2 + i.commands.length * 0.42).toFixed(1) + ' MB',
       sha: shaOf(v.key + i.ver),
-      built: i.created.slice(0, 10) + ' 09:40'
+      built: i.online.slice(0, 10) + ' 09:40'
     };
   }));
 
