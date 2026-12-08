@@ -243,7 +243,7 @@
   }
 
   function statusTag(s) {
-    const map = { '已发布': 'green', '草稿': 'gray', '已下架': 'red', '已归档': 'gray', '启用': 'green', '停用': 'red', '失败': 'red', '成功': 'green' };
+    const map = { '已发布': 'green', '草稿': 'gray', '已下架': 'red', '已归档': 'gray', '启用': 'green', '停用': 'red', '失败': 'red', '成功': 'green', '在线': 'green', '多版本在线': 'green' };
     return `<span class="tag ${map[s] || 'gray'}">${esc(s)}</span>`;
   }
   function empty(title, desc, action) {
