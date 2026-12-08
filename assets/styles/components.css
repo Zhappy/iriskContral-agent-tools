@@ -246,6 +246,8 @@ input.invalid, textarea.invalid, select.invalid { border-color: var(--danger); b
 /* ---------- 表格 ---------- */
 .table-wrap { overflow: auto; border-radius: 0 0 var(--radius) var(--radius); }
 .table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
+.table.even { table-layout: fixed; }
+.table.even th, .table.even td { word-break: break-word; }
 .table thead th {
   text-align: left; font-size: var(--fs-12); font-weight: 500; color: var(--text-3);
   background: var(--surface-2); padding: 9px 20px;

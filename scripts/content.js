@@ -76,7 +76,7 @@
 
     return `${head('概览', '实时掌握 CLI 调用、失败与耗时情况', `
         <button class="btn" data-act="replay">${icon('refresh', 15)} 重新加载</button>
-        <button class="btn" data-act="export">${icon('download', 15)} 导出日报</button>`)}
+        `)}
       <div class="content">
         ${kpis}
         <div class="card" data-span="8">
@@ -217,13 +217,6 @@
     }));
 
     root.querySelectorAll('[data-act="replay"]').forEach(b => b.addEventListener('click', () => UI.replayBoot()));
-    root.querySelectorAll('[data-act="export"]').forEach(b => b.addEventListener('click', () => {
-      loading(b, () => UI.csv([
-        ['指标', '数值', '环比'],
-        ['CLI 调用总次数', '128,430', '+12.4%'], ['调用成功率', '98.6%', '-0.3%'],
-        ['失败调用', '1,798', '+8.1%'], ['平均耗时', '412ms', '+23ms']
-      ], 'cli_overview_20261126.csv'), 600);
-    }));
     root.querySelectorAll('[data-goto-logs]').forEach(b => b.addEventListener('click', () => { location.href = document.body.dataset.logsHref; }));
     root.querySelectorAll('[data-goto-logs-fail]').forEach(b => b.addEventListener('click', () => { location.href = document.body.dataset.logsHref + '?status=fail'; }));
     root.querySelectorAll('[data-goto-cli]').forEach(b => b.addEventListener('click', () => { location.href = 'views/cli.html'; }));
@@ -234,7 +227,7 @@
      CLI 工具：版本管理（SKILL 随版本走）
      ========================================================= */
   function cli() {
-    return `${head('CLI 工具', '版本由技术侧后台上传发布，平台仅做展示与调用观测；多个版本同时在线', `
+    return `${head('CLI 工具', '版本由技术侧后台上传发布，平台仅做展示与调用观测', `
       <button class="btn" data-act="replay">${icon('refresh', 15)} 刷新</button>
       <button class="btn" data-goto-logs>${icon('list', 15)} 调用日志</button>`)}
       <div class="content">
@@ -272,7 +265,6 @@
 
     const rows = v.items.map(i => `<tr data-ver="${i.ver}">
       <td>${i.ver}</td>
-      <td>${UI.statusTag('在线')}</td>
       <td>${skillList(i.skills)}</td>
       <td>${esc(i.note)}</td>
       <td>${i.online}</td>
@@ -287,7 +279,6 @@
           <div class="banner-b">
             <div class="banner-t">${v.title} · ${v.name}
               ${UI.statusTag('多版本在线')}
-              <span class="chip blue">在线版本 ${v.items.length} 个</span>
             </div>
             <div class="banner-d">${esc(v.desc)}</div>
             <div class="banner-m">
@@ -304,7 +295,7 @@
       </div>
 
       <div class="card" data-span="12">
-        <div class="card-head"><div><div class="card-title">版本调用分布</div><div class="card-sub">近 30 天 · 多版本同时在线，点击版本查看详情</div></div></div>
+        <div class="card-head"><div><div class="card-title">版本调用分布</div><div class="card-sub">近 30 天 · 点击版本查看详情</div></div></div>
         <div class="stat-two">
           <div id="ver-donut" class="chart-host" style="min-height:220px"></div>
           <div>${table([
@@ -315,10 +306,9 @@
       </div>
 
       <div class="card" data-span="12">
-        <div class="card-head"><div><div class="card-title">版本记录</div></div>
-          <div class="card-tools"><span class="muted">在线 ${v.items.length} 个版本</span></div></div>
+        <div class="card-head"><div><div class="card-title">版本记录</div></div></div>
         <div class="card-body flush">${table([
-          { text: '版本', w: '110px' }, { text: '状态', w: '80px' }, { text: '包含 SKILL' },
+          { text: '版本', w: '110px' }, { text: '包含 SKILL' },
           { text: '变更说明' }, { text: '上线时间', w: '150px' }, { text: '近 30 天调用', w: '110px' }, { text: '操作', w: '80px' }
         ], rows, { foot: foot(v.items.length) })}</div>
       </div>`;
@@ -381,22 +371,20 @@
           </div>
           <div class="kv">
             <div><span>版本号</span><b>${item.ver}</b></div>
-            <div><span>状态</span><b>在线（多版本并行）</b></div>
             <div><span>上线时间</span><b>${item.online}</b></div>
             <div><span>近 30 天调用</span><b>${fmtNum(item.calls)}</b></div>
             <div><span>成功率</span><b>${ok}</b></div>
             <div><span>平均耗时</span><b>${item.avg}ms</b></div>
           </div>
-          <div class="dw-h pkg-h">包体信息<span class="dw-sub">由技术后台解析</span></div>
+          <div class="dw-h pkg-h">包体信息</div>
           <div class="kv">
             <div><span>包体文件</span><b class="mono">${esc(item.pkg.file)}</b></div>
             <div><span>包体大小</span><b>${item.pkg.size}</b></div>
-            <div><span>校验和</span><b class="mono">${esc(item.pkg.sha)}</b></div>
             <div><span>构建时间</span><b>${item.pkg.built}</b></div>
           </div>
         </div>
         <div class="dw-sec"><div class="dw-h">变更说明</div><p class="dw-p">${esc(item.note)}</p></div>
-        <div class="dw-sec"><div class="dw-h">CLI 命令（${item.commands.length}）<span class="dw-sub">由包体解析</span></div>
+        <div class="dw-sec"><div class="dw-h">CLI 命令（${item.commands.length}）</div>
           ${table([
             { text: '命令' }, { text: '参数' }, { text: '说明' }
           ], item.commands.map(c => `<tr>
@@ -405,7 +393,7 @@
             <td>${esc(c.desc)}</td>
           </tr>`).join(''))}
         </div>
-        <div class="dw-sec"><div class="dw-h">包含的 SKILL（${item.skills.length}）<span class="dw-sub">由包体解析</span></div>
+        <div class="dw-sec"><div class="dw-h">包含的 SKILL（${item.skills.length}）</div>
           ${table([{ text: 'SKILL' }, { text: '操作', w: '120px' }], skillRows)}
         </div>`,
       footer: `<button class="btn" data-close>关闭</button>`,
@@ -532,10 +520,10 @@
       <td class="num"><button class="btn small" data-open="${l.id}">详情</button></td>
     </tr>`).join('');
     host.innerHTML = table([
-      { text: 'call_id' }, { text: '时间', w: '150px' }, { text: 'CLI', w: '110px' }, { text: '版本', w: '76px' },
-      { text: '命令', w: '130px' }, { text: '来源平台', w: '100px' }, { text: 'session_id', w: '130px' },
-      { text: '结果', w: '100px' }, { text: '耗时', w: '80px' }, { text: '操作', w: '70px' }
-    ], rows, { foot: foot(total) });
+      { text: 'call_id' }, { text: '时间' }, { text: 'CLI' }, { text: '版本' },
+      { text: '命令' }, { text: '来源平台' }, { text: 'session_id' },
+      { text: '结果' }, { text: '耗时' }, { text: '操作' }
+    ], rows, { foot: foot(total), cls: 'even' });
     host.querySelectorAll('tr[data-call]').forEach(tr => tr.addEventListener('click', () => openLogDrawer(tr.dataset.call)));
     host.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', e => {
       e.stopPropagation(); openLogDrawer(b.dataset.open);
@@ -585,7 +573,6 @@
     if (!l) return;
     const stateText = { ok: '完整', too_large: '已截断', missing: '未采集' };
     const sess = l.session || '未识别';
-    const turn = l.turn || '未识别';
     const ioBlock = (label, val, state, bytes) => `<div class="dw-h sub">${label}
         <span class="dw-sub">${stateText[state] || state}${state === 'too_large' ? '（超过 64KB，仅保留前 64KB）' : ''}${bytes ? ' · ' + fmtNum(bytes) + ' bytes' : ''}</span></div>
       ${state === 'missing'
@@ -595,7 +582,7 @@
     UI.drawer({
       kicker: '调用详情', title: l.id, width: 680,
       body: `<div class="dw-sec">
-          <div class="dw-status">${UI.statusTag(l.fail ? '失败' : '成功')}<span class="chip">${l.plat}</span><span class="chip">${l.cost}ms</span><span class="chip">服务端采集</span></div>
+          <div class="dw-status">${UI.statusTag(l.fail ? '失败' : '成功')}<span class="chip">${l.plat}</span><span class="chip">${l.cost}ms</span></div>
           <div class="kv">
             <div><span>调用时间</span><b>${l.time}</b></div>
             <div><span>处理耗时</span><b class="${l.cost >= 1500 ? 'danger' : ''}">${l.cost}ms <i class="row-sub">duration_ms</i></b></div>
@@ -605,29 +592,21 @@
             <div><span>失败原因</span><b class="${l.fail ? 'danger' : ''}">${l.fail ? l.reasonText + '（' + l.reason + '）' : '—'}</b></div>
             <div><span>操作 ID</span><b class="mono">${l.op}</b></div>
             <div><span>客户 ID</span><b class="mono">${l.customer || '—'}</b></div>
-            <div><span>信任级别</span><b>服务端判定</b></div>
-            <div><span>采集路径</span><b class="mono">AccessLogFilter</b></div>
           </div>
-          <p class="dw-note">${icon('info', 13)} 结果、失败原因与耗时均由服务端统一过滤器（AccessLogFilter）采集并判定，不接受客户端自报。</p>
         </div>
-        <div class="dw-sec"><div class="dw-h">CLI 身份<span class="dw-sub">由 CLI 读取宿主环境变量后随请求头上报</span></div>
+        <div class="dw-sec"><div class="dw-h">CLI 身份</div>
           <div class="kv">
             <div><span>CLI / 版本</span><b>${l.cli} ${l.ver}</b></div>
             <div><span>命令</span><b class="mono">${l.cmd || '—'}</b></div>
             <div><span>来源平台</span><b>${esc(l.plat)}${l.raw ? `<i class="row-sub mono">raw: ${esc(l.raw)}</i>` : '<i class="row-sub">服务端从请求上下文判定</i>'}</b></div>
             <div><span>session_id</span><b class="mono ${sess === '未识别' ? 'muted' : ''}">${esc(sess)}</b></div>
-            <div><span>turn_id</span><b class="mono ${turn === '未识别' ? 'muted' : ''}">${esc(turn)}</b></div>
             <div><span>调用方</span><b>${esc(l.caller)}</b></div>
           </div>
-          <p class="dw-note">${icon('info', 13)} 平台 / 会话 / 轮次由 CLI 从宿主环境变量读取（如 CODEX_THREAD_ID、CLAUDE_CODE_SESSION_ID、OPENCLAW_*），通过 X-Yd-* 请求头上报；平台识别规则内置配置，不联网拉取。会话 ID 为空属正常情况，不作异常处理。</p>
         </div>
         <div class="dw-sec">
           ${ioBlock('输入', l.input, l.inState, l.inBytes)}
           ${ioBlock('输出', l.output, l.outState, l.outBytes)}
           ${l.redacted && l.redacted.length ? `<p class="dw-note">${icon('shield', 13)} 已脱敏字段：${l.redacted.map(esc).join('、')}</p>` : ''}
-        </div>
-        <div class="dw-sec"><div class="dw-h">平台事件<span class="dw-sub">OTLP，可选接入</span></div>
-          <div class="alert">${icon('info', 16)}<div><b>暂无平台事件</b><p>本期未接入平台事件上报（OTLP）；Agent 推理过程、工具调用事件与 CLI 进程信息（argv / PID / 退出码）均不在本期采集范围。</p></div></div>
         </div>`,
       footer: `<button class="btn" data-close>关闭</button>
         <button class="btn" data-copy-log>${icon('copy', 14)} 复制 call_id</button>`,
